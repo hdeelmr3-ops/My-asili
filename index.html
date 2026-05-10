@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خزنة الذكريات الآمنة 🔒</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fdf0f4; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center; width: 85%; max-width: 400px; border: 2px solid #ffccd5; }
+        h2 { color: #ff4d6d; margin-bottom: 10px; }
+        p { color: #666; font-size: 14px; }
+        input[type="file"] { margin: 25px 0; display: block; width: 100%; border: 1px dashed #ff4d6d; padding: 10px; border-radius: 10px; }
+        button { background: #ff4d6d; color: white; border: none; padding: 14px 30px; border-radius: 50px; font-size: 16px; cursor: pointer; transition: 0.3s; width: 100%; font-weight: bold; }
+        button:hover { background: #c9184a; transform: translateY(-2px); }
+        #status { margin-top: 20px; font-weight: bold; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🔒 خزنة الصور الخاصة</h2>
+    <p>هذا المكان مخصص لحفظ صوركِ للأبد بكل أمان.</p>
+    
+    <input type="file" id="file-upload" accept="image/*">
+    <button onclick="uploadImage()">حفظ في السحاب ✨</button>
+    
+    <div id="status"></div>
+</div>
+
+<script>
+    async function uploadImage() {
+        const fileInput = document.getElementById('file-upload');
+        const status = document.getElementById('status');
+        
+        if (fileInput.files.length === 0) {
+            status.innerText = "⚠️ من فضلكِ اختاري صورة أولاً";
+            status.style.color = "orange";
+            return;
+        }
+
+        status.innerText = "⏳ جاري الحفظ في خزنتكِ الآمنة...";
+        status.style.color = "#007bff";
+
+        const formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+        formData.append('upload_preset', 'Asililv'); 
+
+        try {
+            const response = await fetch('https://api.cloudinary.com/v1_1/dk4l9n8hl/image/upload', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (response.ok) {
+                status.innerText = "✅ تم الحفظ بنجاح! صوركِ الآن في أمان.";
+                status.style.color = "green";
+                fileInput.value = ""; 
+            } else {
+                status.innerText = "❌ حدث خطأ أثناء الحفظ، حاولي مرة أخرى.";
+                status.style.color = "red";
+            }
+        } catch (error) {
+            status.innerText = "❌ فشل الاتصال بالسيرفر. تأكدي من الإنترنت.";
+            status.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
